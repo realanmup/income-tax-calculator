@@ -1,0 +1,1248 @@
+
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+   <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://girisaurav.com.np/income-tax.html" />
+    <meta property="og:title" content="Nepal Income Tax Calculator — FY 2083/84" />
+    <meta property="og:description" content="Calculate your income tax for FY 2083/84, 2082/83 & 2081/82 easily." />
+    <meta property="og:image" content="https://girisaurav.com.np/tax-calculator-preview.jpg" />
+    
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://girisaurav.com.np/income-tax.html" />
+    <meta property="twitter:title" content="Nepal Income Tax Calculator — FY 2083/84" />
+    <meta property="twitter:description" content="Calculate your income tax for FY 2083/84, 2082/83 & 2081/82 easily." />
+    <meta property="twitter:image" content="https://girisaurav.com.np/tax-calculator-preview.jpg" />
+  <title>Nepal Income Tax Calculator — FY 2083/84, 2082/83 & 2081/82</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Sora', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            crimson: {
+              50:  '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              300: '#fda4af',
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+              800: '#9f1239',
+              900: '#881337',
+            },
+            nepal: {
+              red:  '#DC143C',
+              blue: '#003893',
+            }
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.5s ease forwards',
+            'slide-in': 'slideIn 0.4s ease forwards',
+            'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%':   { opacity: '0', transform: 'translateY(16px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            slideIn: {
+              '0%':   { opacity: '0', transform: 'translateX(-12px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' },
+            },
+            pulseSoft: {
+              '0%, 100%': { opacity: '1' },
+              '50%':       { opacity: '0.6' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ===== CSS VARIABLE THEMING ===== */
+    :root {
+      --bg:          #0a0a0f;
+      --bg2:         #111118;
+      --surface:     rgba(255,255,255,0.05);
+      --surface2:    rgba(255,255,255,0.04);
+      --border:      rgba(255,255,255,0.10);
+      --border2:     rgba(255,255,255,0.08);
+      --text:        #ffffff;
+      --text-muted:  rgba(255,255,255,0.50);
+      --text-dim:    rgba(255,255,255,0.30);
+      --text-xdim:   rgba(255,255,255,0.40);
+      --track:       rgba(255,255,255,0.10);
+      --scrollbar:   rgba(255,255,255,0.15);
+      --glow:        rgba(225,29,72,0.15);
+      --input-bg:    rgba(255,255,255,0.05);
+      --card-radius: 16px;
+    }
+    html.light {
+      --bg:          #f3f4f8;
+      --bg2:         #eaebf0;
+      --surface:     rgba(255,255,255,0.85);
+      --surface2:    rgba(255,255,255,0.70);
+      --border:      rgba(0,0,0,0.09);
+      --border2:     rgba(0,0,0,0.06);
+      --text:        #111118;
+      --text-muted:  rgba(0,0,0,0.50);
+      --text-dim:    rgba(0,0,0,0.35);
+      --text-xdim:   rgba(0,0,0,0.40);
+      --track:       rgba(0,0,0,0.10);
+      --scrollbar:   rgba(0,0,0,0.15);
+      --glow:        rgba(225,29,72,0.08);
+      --input-bg:    rgba(0,0,0,0.04);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .glass {
+      background: var(--surface2);
+      border: 1px solid var(--border2);
+      backdrop-filter: blur(12px);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .glass-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    /* Override Tailwind white/opacity text to use CSS vars */
+    .t-muted  { color: var(--text-muted) !important; }
+    .t-dim    { color: var(--text-dim) !important; }
+    .t-xdim   { color: var(--text-xdim) !important; }
+    .t-text   { color: var(--text) !important; }
+    .bg-input { background: var(--input-bg) !important; border-color: var(--border) !important; }
+
+    /* Light mode: flip all white/opacity text to dark equivalents */
+    html.light .text-white    { color: var(--text) !important; }
+    html.light .text-white\/80 { color: rgba(0,0,0,0.80) !important; }
+    html.light .text-white\/70 { color: rgba(0,0,0,0.70) !important; }
+    html.light .text-white\/60 { color: rgba(0,0,0,0.60) !important; }
+    html.light .text-white\/50 { color: rgba(0,0,0,0.50) !important; }
+    html.light .text-white\/40 { color: rgba(0,0,0,0.40) !important; }
+    html.light .text-white\/30 { color: rgba(0,0,0,0.30) !important; }
+    html.light .text-white\/20 { color: rgba(0,0,0,0.20) !important; }
+    html.light .bg-white\/5   { background: rgba(0,0,0,0.04) !important; }
+    html.light .bg-white\/8   { background: rgba(0,0,0,0.06) !important; }
+    html.light .bg-white\/10  { background: rgba(0,0,0,0.07) !important; }
+    html.light .border-white\/5  { border-color: rgba(0,0,0,0.05) !important; }
+    html.light .border-white\/8  { border-color: rgba(0,0,0,0.06) !important; }
+    html.light .border-white\/10 { border-color: rgba(0,0,0,0.08) !important; }
+    html.light .divide-white\/5 > * + * { border-color: rgba(0,0,0,0.07) !important; }
+
+    /* Light: input / select backgrounds */
+    html.light input[type=number],
+    html.light input[type=text],
+    html.light select {
+      background: rgba(0,0,0,0.04) !important;
+      border-color: rgba(0,0,0,0.12) !important;
+      color: #111118 !important;
+    }
+    html.light input[type=number]::placeholder { color: rgba(0,0,0,0.30); }
+
+    /* Contribution cards light */
+    html.light .border-blue-400\/15   { border-color: rgba(59,130,246,0.25) !important; }
+    html.light .bg-blue-500\/5        { background: rgba(59,130,246,0.06) !important; }
+    html.light .border-purple-400\/15 { border-color: rgba(168,85,247,0.25) !important; }
+    html.light .bg-purple-500\/5      { background: rgba(168,85,247,0.06) !important; }
+
+    /* Range slider */
+    input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+    input[type=range]::-webkit-slider-track { height: 4px; background: var(--track); border-radius: 99px; }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #e11d48; border: 2px solid #fff; margin-top: -7px; transition: transform 0.15s; }
+    html.light input[type=range]::-webkit-slider-thumb { border-color: var(--bg); }
+    input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+    input[type=range]:focus { outline: none; }
+
+    /* Number input */
+    input[type=number] { -moz-appearance: textfield; }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+    /* Select */
+    select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+
+    /* Misc */
+    .bracket-bar { transition: width 0.8s cubic-bezier(0.23, 1, 0.32, 1); }
+    .num-anim { transition: all 0.4s ease; }
+    .tooltip-wrap:hover .tooltip-box { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .tooltip-box { opacity: 0; pointer-events: none; transform: translateY(4px); transition: all 0.2s; }
+    .tab-btn.active { background: #e11d48; color: white !important; }
+    .tab-btn { transition: all 0.2s; }
+    .glow-red { box-shadow: 0 0 40px var(--glow); }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 99px; }
+    .flag-stripe { background: linear-gradient(90deg, #DC143C 0%, #DC143C 60%, #003893 60%, #003893 100%); }
+    .result-card { animation: fadeUp 0.5s ease forwards; }
+
+    /* Dark mode toggle button */
+    .theme-toggle {
+      position: relative;
+      width: 52px; height: 28px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.15);
+      cursor: pointer;
+      transition: background 0.3s, border-color 0.3s;
+      flex-shrink: 0;
+    }
+    html.light .theme-toggle {
+      background: rgba(0,0,0,0.08);
+      border-color: rgba(0,0,0,0.15);
+    }
+    .theme-toggle-dot {
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: #e11d48;
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px;
+    }
+    html.light .theme-toggle-dot { transform: translateX(24px); }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      input[type=number], select, input[type=text] { font-size: 16px !important; }
+      .glass-card { border-radius: 12px; }
+    }
+    .fy-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .fy-tabs::-webkit-scrollbar { display: none; }
+
+    /* ===== PRINT — always white mode ===== */
+    @media print {
+      html, body { background: #ffffff !important; color: #111118 !important; }
+      .no-print { display: none !important; }
+      /* Reset all dark glass to white */
+      .glass, .glass-card {
+        background: #ffffff !important;
+        border: 1px solid #e5e7eb !important;
+        box-shadow: none !important;
+      }
+      /* Fix all white/opacity text to dark */
+      .text-white, [class*="text-white/"] { color: #111118 !important; }
+      /* Crimson headings stay */
+      .text-crimson-400 { color: #e11d48 !important; }
+      .text-emerald-400 { color: #059669 !important; }
+      /* Backgrounds */
+      [class*="bg-white/"] { background: rgba(0,0,0,0.04) !important; }
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      /* Hide decorative blobs */
+      .fixed.inset-0 { display: none !important; }
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen" style="color:var(--text)">
+
+  <!-- Background decoration -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full" style="background: radial-gradient(circle, rgba(220,20,60,0.12) 0%, transparent 70%);"></div>
+    <div class="absolute -bottom-40 -left-40 w-96 h-96 rounded-full" style="background: radial-gradient(circle, rgba(0,56,147,0.12) 0%, transparent 70%);"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full" style="background: radial-gradient(circle, rgba(225,29,72,0.04) 0%, transparent 60%);"></div>
+  </div>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-10">
+
+    <!-- Header -->
+    <div class="text-center mb-10 animate-fade-up">
+      <!-- Theme toggle — top right -->
+      <div class="flex justify-end mb-2">
+        <button class="theme-toggle no-print" onclick="toggleTheme()" title="Toggle light/dark mode" aria-label="Toggle theme">
+          <span class="theme-toggle-dot" id="themeDot">🌙</span>
+        </button>
+      </div>
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <!-- Nepal flag mini -->
+        <div class="relative w-8 h-10 flex-shrink-0">
+          <svg viewBox="0 0 40 50" class="w-full h-full drop-shadow-md">
+            <polygon points="0,0 32,16 0,32" fill="#DC143C" stroke="#003893" stroke-width="2"/>
+            <polygon points="0,18 26,40 0,50" fill="#DC143C" stroke="#003893" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">Nepal Income Tax</h1>
+          <p class="text-crimson-400 font-mono text-xs sm:text-sm tracking-widest uppercase mt-0.5">Calculator</p>
+        </div>
+      </div>
+      <p class="text-white/50 text-sm max-w-md mx-auto">Estimate your salary tax, deductions & monthly take‑home for FY 2083/84, 2082/83 and 2081/82</p>
+
+      <!-- FY Tab -->
+      <div class="fy-tabs inline-flex items-center gap-1 mt-4 sm:mt-5 glass rounded-full p-1 max-w-full">
+        <button class="tab-btn active text-xs font-medium px-3 sm:px-5 py-2 rounded-full whitespace-nowrap" data-fy="2083">FY 2083/84 <span class="ml-1 text-[9px] bg-crimson-600 text-white px-1.5 py-0.5 rounded-full">NEW</span></button>
+        <button class="tab-btn text-xs font-medium px-3 sm:px-5 py-2 rounded-full text-white/50 whitespace-nowrap" data-fy="2082">FY 2082/83</button>
+        <button class="tab-btn text-xs font-medium px-3 sm:px-5 py-2 rounded-full text-white/50 whitespace-nowrap" data-fy="2081">FY 2081/82</button>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-5 gap-4 sm:gap-6">
+
+      <!-- ===== LEFT: INPUTS ===== -->
+      <div class="md:col-span-2 space-y-4">
+
+        <!-- Salary Card -->
+        <div class="glass-card p-5 animate-fade-up" style="animation-delay:0.05s">
+          <h2 class="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">Income Details</h2>
+
+          <!-- Annual / Monthly toggle -->
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-xs text-white/50">Monthly</span>
+            <button id="salaryToggle" onclick="toggleSalaryMode()" class="relative w-10 h-5 rounded-full transition-colors duration-200 bg-crimson-600">
+              <span id="toggleDot" class="absolute top-0.5 right-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform duration-200"></span>
+            </button>
+            <span class="text-xs text-white/50">Annual</span>
+          </div>
+
+          <label class="block text-sm text-white/60 mb-1">Gross Salary <span id="salaryModeLabel" class="text-crimson-400">(Annual)</span></label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-white/30 text-sm font-mono">रु</span>
+            <input type="number" id="salaryInput" value="1200000" min="0" step="12000"
+              class="w-full bg-white/5 border border-white/10 rounded-xl pl-8 pr-4 py-3 text-white font-mono focus:outline-none focus:border-crimson-500 transition-colors"
+              style="font-size:16px"
+              oninput="calculate()" />
+          </div>
+          <input type="range" id="salarySlider" min="0" max="5000000" step="12000" value="1200000"
+            class="w-full mt-3" oninput="syncSlider(this.value)" />
+          <div class="flex justify-between text-xs text-white/30 font-mono mt-1">
+            <span>0</span><span>50L</span>
+          </div>
+        </div>
+
+        <!-- Status & Gender -->
+        <div class="glass-card p-5 animate-fade-up" style="animation-delay:0.1s">
+          <h2 class="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">Personal Details</h2>
+
+          <label class="block text-sm text-white/60 mb-1">Marital Status</label>
+          <select id="maritalStatus" onchange="calculate()"
+            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white mb-4 focus:outline-none focus:border-crimson-500 transition-colors cursor-pointer"
+            style="font-size:16px">
+            <option value="single">Single / Unmarried</option>
+            <option value="married">Married (Couple)</option>
+          </select>
+
+          <label class="block text-sm text-white/60 mb-1">Gender</label>
+          <select id="gender" onchange="calculate()"
+            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-crimson-500 transition-colors cursor-pointer"
+            style="font-size:16px">
+            <option value="other">Male / Other</option>
+            <option value="female">Female</option>
+            <option value="disabled">Person with Disability</option>
+            <option value="foreign">Foreign Employment</option>
+          </select>
+        </div>
+
+        <!-- Deductions -->
+        <div class="glass-card p-5 animate-fade-up" style="animation-delay:0.15s">
+          <h2 class="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">Deductions / Contributions</h2>
+
+          <!-- EPF/PF -->
+          <div class="mb-6 rounded-xl border border-blue-400/15 bg-blue-500/5 p-4">
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-sm font-medium text-white/70">EPF / PF <span class="text-white/30 font-normal">(Employee)</span></label>
+              <span class="text-[10px] text-blue-400/60 uppercase tracking-wider">3-way edit</span>
+            </div>
+
+            <!-- Meter bar -->
+            <div class="relative h-1.5 bg-white/8 rounded-full mb-3 overflow-hidden">
+              <div id="epfBar" class="absolute left-0 top-0 h-full rounded-full bg-gradient-to-r from-blue-600 to-blue-400 transition-all duration-300" style="width:50%"></div>
+            </div>
+            <input type="range" id="epfRate" min="0" max="20" step="0.1" value="10"
+              class="w-full mb-3" oninput="epfFromSlider(this.value)" />
+
+            <!-- 3 editable fields -->
+            <div class="grid grid-cols-3 gap-2">
+              <!-- % -->
+              <div class="bg-white/5 rounded-xl p-2.5 border border-transparent focus-within:border-blue-400/40 transition-colors">
+                <p class="text-[9px] text-blue-400/60 uppercase tracking-wider mb-1">Rate</p>
+                <div class="flex items-center gap-0.5">
+                  <input type="number" id="epfPctInput" min="0" max="20" step="0.1" value="10"
+                    class="w-full bg-transparent font-mono font-semibold text-blue-300 focus:outline-none min-w-0"
+                    style="font-size:16px;transform:scale(0.8);transform-origin:left center;width:calc(100% + 20%)"
+                    oninput="epfFromPct(this.value)" />
+                  <span class="text-xs text-blue-400/50 flex-shrink-0">%</span>
+                </div>
+              </div>
+              <!-- Monthly रु -->
+              <div class="bg-white/5 rounded-xl p-2.5 border border-transparent focus-within:border-blue-400/40 transition-colors">
+                <p class="text-[9px] text-blue-400/60 uppercase tracking-wider mb-1">Monthly</p>
+                <div class="flex items-center gap-0.5">
+                  <span class="text-[9px] text-blue-400/40 flex-shrink-0">रु</span>
+                  <input type="number" id="epfMonthlyInput" min="0" step="100" value="0"
+                    class="w-full bg-transparent font-mono font-semibold text-blue-300 focus:outline-none min-w-0"
+                    style="font-size:16px;transform:scale(0.8);transform-origin:left center;width:calc(100% + 20%)"
+                    oninput="epfFromMonthly(this.value)" />
+                </div>
+              </div>
+              <!-- Annual रु -->
+              <div class="bg-white/5 rounded-xl p-2.5 border border-transparent focus-within:border-blue-400/40 transition-colors">
+                <p class="text-[9px] text-blue-400/60 uppercase tracking-wider mb-1">Annual</p>
+                <div class="flex items-center gap-0.5">
+                  <span class="text-[9px] text-blue-400/40 flex-shrink-0">रु</span>
+                  <input type="number" id="epfAnnualInput" min="0" step="1000" value="0"
+                    class="w-full bg-transparent font-mono font-semibold text-blue-300 focus:outline-none min-w-0"
+                    style="font-size:16px;transform:scale(0.8);transform-origin:left center;width:calc(100% + 20%)"
+                    oninput="epfFromAnnual(this.value)" />
+                </div>
+              </div>
+            </div>
+            <p id="epfCapNote" class="text-[10px] text-blue-400/40 mt-2 hidden">⚠ Capped at retirement deduction limit</p>
+          </div>
+
+          <!-- CIT -->
+          <div class="mb-5 rounded-xl border border-purple-400/15 bg-purple-500/5 p-4">
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-sm font-medium text-white/70">CIT <span class="text-white/30 font-normal">(Citizen Investment Trust)</span></label>
+              <span class="text-[10px] text-purple-400/60 uppercase tracking-wider">3-way edit</span>
+            </div>
+
+            <!-- Meter bar -->
+            <div class="relative h-1.5 bg-white/8 rounded-full mb-3 overflow-hidden">
+              <div id="citBar" class="absolute left-0 top-0 h-full rounded-full bg-gradient-to-r from-purple-600 to-purple-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+            <input type="range" id="citRate" min="0" max="10" step="0.1" value="0"
+              class="w-full mb-3" oninput="citFromSlider(this.value)" />
+
+            <!-- 3 editable fields -->
+            <div class="grid grid-cols-3 gap-2">
+              <!-- % -->
+              <div class="bg-white/5 rounded-xl p-2.5 border border-transparent focus-within:border-purple-400/40 transition-colors">
+                <p class="text-[9px] text-purple-400/60 uppercase tracking-wider mb-1">Rate</p>
+                <div class="flex items-center gap-0.5">
+                  <input type="number" id="citPctInput" min="0" max="10" step="0.1" value="0"
+                    class="w-full bg-transparent font-mono font-semibold text-purple-300 focus:outline-none min-w-0"
+                    style="font-size:16px;transform:scale(0.8);transform-origin:left center;width:calc(100% + 20%)"
+                    oninput="citFromPct(this.value)" />
+                  <span class="text-xs text-purple-400/50 flex-shrink-0">%</span>
+                </div>
+              </div>
+              <!-- Monthly रु -->
+              <div class="bg-white/5 rounded-xl p-2.5 border border-transparent focus-within:border-purple-400/40 transition-colors">
+                <p class="text-[9px] text-purple-400/60 uppercase tracking-wider mb-1">Monthly</p>
+                <div class="flex items-center gap-0.5">
+                  <span class="text-[9px] text-purple-400/40 flex-shrink-0">रु</span>
+                  <input type="number" id="citMonthlyInput" min="0" step="100" value="0"
+                    class="w-full bg-transparent font-mono font-semibold text-purple-300 focus:outline-none min-w-0"
+                    style="font-size:16px;transform:scale(0.8);transform-origin:left center;width:calc(100% + 20%)"
+                    oninput="citFromMonthly(this.value)" />
+                </div>
+              </div>
+              <!-- Annual रु -->
+              <div class="bg-white/5 rounded-xl p-2.5 border border-transparent focus-within:border-purple-400/40 transition-colors">
+                <p class="text-[9px] text-purple-400/60 uppercase tracking-wider mb-1">Annual</p>
+                <div class="flex items-center gap-0.5">
+                  <span class="text-[9px] text-purple-400/40 flex-shrink-0">रु</span>
+                  <input type="number" id="citAnnualInput" min="0" step="1000" value="0"
+                    class="w-full bg-transparent font-mono font-semibold text-purple-300 focus:outline-none min-w-0"
+                    style="font-size:16px;transform:scale(0.8);transform-origin:left center;width:calc(100% + 20%)"
+                    oninput="citFromAnnual(this.value)" />
+                </div>
+              </div>
+            </div>
+            <p id="citCapNote" class="text-[10px] text-purple-400/40 mt-2 hidden">⚠ Capped at retirement deduction limit</p>
+          </div>
+
+          <!-- Insurance -->
+          <div class="mb-4">
+            <label class="block text-sm text-white/60 mb-1">Life Insurance Premium (Annual)</label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-white/30 text-sm font-mono">रु</span>
+              <input type="number" id="insurance" value="0" min="0" step="1000"
+                class="w-full bg-white/5 border border-white/10 rounded-xl pl-8 pr-4 py-3 text-white font-mono focus:outline-none focus:border-crimson-500 transition-colors"
+                style="font-size:16px"
+                oninput="calculate()" />
+            </div>
+          </div>
+
+          <!-- Medical Insurance -->
+          <div id="medInsuranceWrap">
+            <label class="block text-sm text-white/60 mb-1">
+              Medical / Health Insurance <span id="medInsuranceNote" class="text-crimson-400/70 text-xs">(max रु 20,000 — FY 2083/84)</span>
+            </label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-white/30 text-sm font-mono">रु</span>
+              <input type="number" id="medInsurance" value="0" min="0" step="1000"
+                class="w-full bg-white/5 border border-white/10 rounded-xl pl-8 pr-4 py-3 text-white font-mono focus:outline-none focus:border-crimson-500 transition-colors"
+                style="font-size:16px"
+                oninput="calculate()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SSF -->
+        <div class="glass-card p-5 animate-fade-up" style="animation-delay:0.2s">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-medium text-white/80">SSF (Social Security Fund)</h2>
+              <p class="text-xs text-white/40 mt-0.5">Enrolled in SSF scheme?</p>
+            </div>
+            <button id="ssfToggle" onclick="toggleSSF()" class="relative w-11 h-6 rounded-full bg-white/10 transition-colors duration-200">
+              <span id="ssfDot" class="absolute top-1 left-1 w-4 h-4 bg-white/50 rounded-full shadow transition-all duration-200"></span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ===== RIGHT: RESULTS ===== -->
+      <div class="md:col-span-3 space-y-4">
+
+        <!-- Main result -->
+        <div class="glass-card p-6 glow-red result-card animate-fade-up" style="animation-delay:0.25s">
+          <div class="flex items-start justify-between mb-6">
+            <div>
+              <p class="text-xs text-white/40 uppercase tracking-widest mb-1">Annual Tax Liability</p>
+              <p id="totalTax" class="text-3xl sm:text-4xl font-bold font-mono text-crimson-400 num-anim">रु 0</p>
+            </div>
+            <div class="text-right">
+              <p class="text-xs text-white/40 uppercase tracking-widest mb-1">Effective Rate</p>
+              <p id="effectiveRate" class="text-2xl font-bold font-mono text-white num-anim">0.00%</p>
+            </div>
+          </div>
+
+          <!-- 4 stat boxes -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white/5 rounded-xl p-4">
+              <p class="text-xs text-white/40 mb-1">Taxable Income</p>
+              <p id="taxableIncome" class="text-lg font-semibold font-mono text-white num-anim">रु 0</p>
+            </div>
+            <div class="bg-white/5 rounded-xl p-4">
+              <p class="text-xs text-white/40 mb-1">Total Deductions</p>
+              <p id="totalDeductions" class="text-lg font-semibold font-mono text-white num-anim">रु 0</p>
+            </div>
+            <div class="bg-white/5 rounded-xl p-4">
+              <p class="text-xs text-white/40 mb-1">Monthly Tax</p>
+              <p id="monthlyTax" class="text-lg font-semibold font-mono text-crimson-300 num-anim">रु 0</p>
+            </div>
+            <div class="bg-white/5 rounded-xl p-4 border border-emerald-500/20">
+              <p class="text-xs text-emerald-400/60 mb-1">Monthly Take‑Home</p>
+              <p id="takeHome" class="text-lg font-semibold font-mono text-emerald-400 num-anim">रु 0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tax Brackets -->
+        <div class="glass-card p-5 animate-fade-up" style="animation-delay:0.3s">
+          <h2 class="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">Tax Bracket Breakdown</h2>
+          <div id="bracketBreakdown" class="space-y-3"></div>
+        </div>
+
+        <!-- Salary distribution donut -->
+        <div class="glass-card p-5 animate-fade-up" style="animation-delay:0.35s">
+          <h2 class="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">Salary Distribution</h2>
+          <div class="flex items-center gap-6">
+            <div class="relative flex-shrink-0">
+              <svg id="donutSvg" width="120" height="120" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="16"/>
+                <circle id="donutTH"  cx="60" cy="60" r="48" fill="none" stroke="#10b981" stroke-width="16"
+                  stroke-dasharray="0 301.593" stroke-linecap="round"
+                  style="transition: stroke-dasharray 0.7s cubic-bezier(0.23,1,0.32,1) 0.2s"/>
+                <circle id="donutDed" cx="60" cy="60" r="48" fill="none" stroke="#3b82f6" stroke-width="16"
+                  stroke-dasharray="0 301.593" stroke-linecap="round"
+                  style="transition: stroke-dasharray 0.7s cubic-bezier(0.23,1,0.32,1) 0.1s"/>
+                <circle id="donutTax" cx="60" cy="60" r="48" fill="none" stroke="#e11d48" stroke-width="16"
+                  stroke-dasharray="0 301.593" stroke-linecap="round"
+                  style="transition: stroke-dasharray 0.7s cubic-bezier(0.23,1,0.32,1)"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span id="donutPct" class="text-base font-bold font-mono text-white">0%</span>
+                <span class="text-[9px] text-white/30 leading-tight">net tax</span>
+              </div>
+            </div>
+            <div class="flex-1 space-y-2" id="donutLegend">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-crimson-500 flex-shrink-0"></span><span class="text-xs text-white/60">Income Tax</span></div>
+                <span id="legTax" class="text-xs font-mono text-white">—</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blue-500 flex-shrink-0"></span><span class="text-xs text-white/60">Deductions</span></div>
+                <span id="legDed" class="text-xs font-mono text-white">—</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-500 flex-shrink-0"></span><span class="text-xs text-white/60">Take‑Home</span></div>
+                <span id="legTH" class="text-xs font-mono text-white">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monthly Schedule -->
+        <div class="glass-card p-5 animate-fade-up" style="animation-delay:0.4s">
+          <h2 class="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">Monthly Breakdown</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-white/30 text-xs uppercase tracking-wider">
+                  <th class="text-left pb-3 font-medium">Item</th>
+                  <th class="text-right pb-3 font-medium">Monthly</th>
+                  <th class="text-right pb-3 font-medium">Annual</th>
+                </tr>
+              </thead>
+              <tbody id="monthlyTable" class="divide-y divide-white/5">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- FY Info banner -->
+        <div id="fyBanner" class="glass-card p-4 border border-crimson-500/20 animate-fade-up" style="animation-delay:0.45s">
+          <div class="flex items-start gap-3">
+            <div class="w-5 h-5 rounded-full bg-crimson-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-3 h-3 text-crimson-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+            </div>
+            <p id="fyBannerText" class="text-xs text-white/50 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Print button -->
+        <button onclick="window.print()" class="no-print w-full glass-card py-3 text-sm text-white/50 hover:text-white hover:border-crimson-500/40 transition-all duration-200 rounded-xl flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print / Save as PDF
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Tax slab reference table -->
+    <div class="glass-card p-5 mt-6 animate-fade-up" style="animation-delay:0.5s">
+      <h2 class="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">Tax Slab Reference — <span id="slabFyLabel">FY 2082/83</span></h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm" id="slabTable">
+          <thead>
+            <tr class="text-white/30 text-xs uppercase tracking-wider border-b border-white/10">
+              <th class="text-left pb-3 font-medium">Income Range (Annual)</th>
+              <th class="text-right pb-3 font-medium">Single</th>
+              <th class="text-right pb-3 font-medium">Married</th>
+              <th class="text-right pb-3 font-medium">Rate</th>
+            </tr>
+          </thead>
+          <tbody id="slabTableBody" class="divide-y divide-white/5"></tbody>
+        </table>
+      </div>
+      <p class="text-xs text-white/30 mt-3">* Additional 1% social security tax on income above the top slab. Female taxpayers get 10% rebate on tax. Foreigners pay 25% flat. Persons with disability get 50% rebate.</p>
+    </div>
+
+    <footer class="text-center text-xs text-white/20 mt-10 pb-6">
+      Estimates only — consult IRD or a chartered accountant for official filings. FY 2083/84 rates per Budget 2026/27.
+    </footer>
+
+  </div>
+
+<script>
+// ============================================================
+// THEME — Light / Dark
+// ============================================================
+function toggleTheme() {
+  const isLight = document.documentElement.classList.toggle('light');
+  const dot = document.getElementById('themeDot');
+  dot.textContent = isLight ? '☀️' : '🌙';
+  localStorage.setItem('nepaltax-theme', isLight ? 'light' : 'dark');
+}
+// Restore saved preference
+(function() {
+  const saved = localStorage.getItem('nepaltax-theme');
+  if (saved === 'light') {
+    document.documentElement.classList.add('light');
+    // dot updated after DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      const dot = document.getElementById('themeDot');
+      if (dot) dot.textContent = '☀️';
+    });
+  }
+})();
+
+// ============================================================
+// TAX SLABS — Nepal Income Tax
+// ============================================================
+const TAX_SLABS = {
+  2083: { // FY 2083/84 (2026/27) — NEW BUDGET
+    // New flat slabs — same for single & married (income-based, not status-based per new structure)
+    single: [
+      { limit: 1000000,  rate: 0.01 },
+      { limit: 500000,   rate: 0.10 },
+      { limit: 1000000,  rate: 0.20 },
+      { limit: 1500000,  rate: 0.27 },
+      { limit: Infinity, rate: 0.29 }
+    ],
+    married: [
+      { limit: 1000000,  rate: 0.01 },
+      { limit: 500000,   rate: 0.10 },
+      { limit: 1000000,  rate: 0.20 },
+      { limit: 1500000,  rate: 0.27 },
+      { limit: Infinity, rate: 0.29 }
+    ],
+    slabDisplay: [
+      { single: 'Up to 10,00,000',          married: 'Up to 10,00,000',          rate: '1%'  },
+      { single: '10,00,001 – 15,00,000',     married: '10,00,001 – 15,00,000',     rate: '10%' },
+      { single: '15,00,001 – 25,00,000',     married: '15,00,001 – 25,00,000',     rate: '20%' },
+      { single: '25,00,001 – 40,00,000',     married: '25,00,001 – 40,00,000',     rate: '27%' },
+      { single: 'Above 40,00,000',           married: 'Above 40,00,000',           rate: '29%' },
+    ],
+    // Deduction limits for 2083/84
+    maxLifeInsurance: 40000,
+    maxMedInsurance:  20000,
+    maxRetirement:    500000, // lower of 1/3 annual income or NPR 5,00,000
+    banner: 'FY 2083/84 (2026/27) — New Budget: Revised slabs with top rate reduced to 29%. Retirement contributions (EPF+CIT+SSF combined) deductible up to lower of 1/3 annual income or NPR 5,00,000. Life insurance deduction up to NPR 40,000; Medical/Health insurance up to NPR 20,000.'
+  },
+  2082: { // FY 2082/83 (2025/26)
+    single: [
+      { limit: 600000,   rate: 0.01 },
+      { limit: 200000,   rate: 0.10 },
+      { limit: 700000,   rate: 0.20 },
+      { limit: 1000000,  rate: 0.30 },
+      { limit: Infinity, rate: 0.36 }
+    ],
+    married: [
+      { limit: 700000,   rate: 0.01 },
+      { limit: 200000,   rate: 0.10 },
+      { limit: 700000,   rate: 0.20 },
+      { limit: 1000000,  rate: 0.30 },
+      { limit: Infinity, rate: 0.36 }
+    ],
+    slabDisplay: [
+      { single: 'Up to 6,00,000',  married: 'Up to 7,00,000',  rate: '1%'  },
+      { single: 'Next 2,00,000',   married: 'Next 2,00,000',   rate: '10%' },
+      { single: 'Next 7,00,000',   married: 'Next 7,00,000',   rate: '20%' },
+      { single: 'Next 10,00,000',  married: 'Next 10,00,000',  rate: '30%' },
+      { single: 'Above 20,00,000', married: 'Above 21,00,000', rate: '36%' },
+    ],
+    maxLifeInsurance: 40000,
+    maxMedInsurance:  0,
+    maxRetirement:    null, // 1/3 of income only
+    banner: 'FY 2082/83 (2025/26): Basic exemption limit रु 6,00,000 (single) / रु 7,00,000 (married). EPF/PF deductible up to 1/3 of gross salary. SSF enrolled employees contribute 11%.'
+  },
+  2081: { // FY 2081/82 (2024/25)
+    single: [
+      { limit: 500000,   rate: 0.01 },
+      { limit: 200000,   rate: 0.10 },
+      { limit: 700000,   rate: 0.20 },
+      { limit: 1000000,  rate: 0.30 },
+      { limit: Infinity, rate: 0.36 }
+    ],
+    married: [
+      { limit: 600000,   rate: 0.01 },
+      { limit: 200000,   rate: 0.10 },
+      { limit: 700000,   rate: 0.20 },
+      { limit: 1000000,  rate: 0.30 },
+      { limit: Infinity, rate: 0.36 }
+    ],
+    slabDisplay: [
+      { single: 'Up to 5,00,000',  married: 'Up to 6,00,000',  rate: '1%'  },
+      { single: 'Next 2,00,000',   married: 'Next 2,00,000',   rate: '10%' },
+      { single: 'Next 7,00,000',   married: 'Next 7,00,000',   rate: '20%' },
+      { single: 'Next 10,00,000',  married: 'Next 10,00,000',  rate: '30%' },
+      { single: 'Above 19,00,000', married: 'Above 20,00,000', rate: '36%' },
+    ],
+    maxLifeInsurance: 40000,
+    maxMedInsurance:  0,
+    maxRetirement:    null,
+    banner: 'FY 2081/82 (2024/25): Basic exemption limit रु 5,00,000 (single) / रु 6,00,000 (married). EPF/PF deductible up to 1/3 of gross salary or actual (whichever is lower).'
+  }
+};
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  fy: 2083,
+  annualMode: true,
+  ssf: false,
+};
+
+// ============================================================
+// HELPERS
+// ============================================================
+function fmt(n) {
+  if (n === undefined || n === null || isNaN(n)) return 'रु 0';
+  return 'रु ' + Math.round(n).toLocaleString('en-IN');
+}
+function fmtPct(n) {
+  return (Math.round(n * 100) / 100).toFixed(2) + '%';
+}
+
+function toggleSalaryMode() {
+  state.annualMode = !state.annualMode;
+  const lbl = document.getElementById('salaryModeLabel');
+  const dot = document.getElementById('toggleDot');
+  const toggle = document.getElementById('salaryToggle');
+  if (state.annualMode) {
+    lbl.textContent = '(Annual)';
+    toggle.classList.add('bg-crimson-600');
+    toggle.classList.remove('bg-white/20');
+    dot.style.transform = 'translateX(0)';
+    dot.style.left = 'auto';
+    dot.style.right = '2px';
+  } else {
+    lbl.textContent = '(Monthly)';
+    toggle.classList.remove('bg-crimson-600');
+    toggle.classList.add('bg-white/20');
+    dot.style.right = 'auto';
+    dot.style.left = '2px';
+  }
+  // Adjust displayed value
+  const input = document.getElementById('salaryInput');
+  const val = parseFloat(input.value) || 0;
+  if (state.annualMode) {
+    input.value = Math.round(val * 12);
+    document.getElementById('salarySlider').value = Math.round(val * 12);
+  } else {
+    input.value = Math.round(val / 12);
+    document.getElementById('salarySlider').value = Math.round(val / 12);
+  }
+  calculate();
+}
+
+function toggleSSF() {
+  state.ssf = !state.ssf;
+  const btn = document.getElementById('ssfToggle');
+  const dot = document.getElementById('ssfDot');
+  if (state.ssf) {
+    btn.classList.add('bg-crimson-600');
+    btn.classList.remove('bg-white/10');
+    dot.classList.remove('bg-white/50');
+    dot.classList.add('bg-white');
+    dot.style.transform = 'translateX(20px)';
+  } else {
+    btn.classList.remove('bg-crimson-600');
+    btn.classList.add('bg-white/10');
+    dot.classList.add('bg-white/50');
+    dot.classList.remove('bg-white');
+    dot.style.transform = 'translateX(0)';
+  }
+  calculate();
+}
+
+function syncSlider(val) {
+  document.getElementById('salaryInput').value = val;
+  calculate();
+}
+
+// ============================================================
+// EPF / CIT — 3-WAY SYNC (%, monthly रु, annual रु)
+// Each field can drive the other two. Decimal supported.
+// ============================================================
+
+// Internal state — raw annual deduction amounts (avoids rounding drift)
+let _epfAnnualRaw = 0;
+let _citAnnualRaw = 0;
+
+function _getGrossAnnual() {
+  const v = parseFloat(document.getElementById('salaryInput').value) || 0;
+  return state.annualMode ? v : v * 12;
+}
+
+// --- EPF ---
+function _setEpfUI(annualAmt, pct, grossAnnual) {
+  _epfAnnualRaw = annualAmt;
+  const monthly = annualAmt / 12;
+  const barPct = Math.min(pct / 20 * 100, 100);
+
+  // Don't overwrite the field the user is currently typing in
+  const active = document.activeElement;
+  if (active?.id !== 'epfPctInput')     document.getElementById('epfPctInput').value     = +pct.toFixed(4);
+  if (active?.id !== 'epfMonthlyInput') document.getElementById('epfMonthlyInput').value  = Math.round(monthly);
+  if (active?.id !== 'epfAnnualInput')  document.getElementById('epfAnnualInput').value   = Math.round(annualAmt);
+  document.getElementById('epfRate').value = Math.min(pct, 20);
+  document.getElementById('epfBar').style.width = barPct + '%';
+
+  // Cap warning
+  const slabs = TAX_SLABS[state.fy];
+  const cap = slabs.maxRetirement !== null ? Math.min(grossAnnual / 3, slabs.maxRetirement) : grossAnnual / 3;
+  document.getElementById('epfCapNote').classList.toggle('hidden', annualAmt <= cap + 1);
+}
+
+function epfFromSlider(val) {
+  const pct = Math.min(Math.max(parseFloat(val) || 0, 0), 20);
+  const gross = _getGrossAnnual();
+  _setEpfUI(gross * pct / 100, pct, gross);
+  calculate();
+}
+function epfFromPct(val) {
+  const pct = Math.min(Math.max(parseFloat(val) || 0, 0), 20);
+  const gross = _getGrossAnnual();
+  _setEpfUI(gross * pct / 100, pct, gross);
+  calculate();
+}
+function epfFromMonthly(val) {
+  const monthly = Math.max(parseFloat(val) || 0, 0);
+  const annual = monthly * 12;
+  const gross = _getGrossAnnual();
+  const pct = gross > 0 ? (annual / gross * 100) : 0;
+  _setEpfUI(annual, pct, gross);
+  calculate();
+}
+function epfFromAnnual(val) {
+  const annual = Math.max(parseFloat(val) || 0, 0);
+  const gross = _getGrossAnnual();
+  const pct = gross > 0 ? (annual / gross * 100) : 0;
+  _setEpfUI(annual, pct, gross);
+  calculate();
+}
+
+// --- CIT ---
+function _setCitUI(annualAmt, pct, grossAnnual) {
+  _citAnnualRaw = annualAmt;
+  const monthly = annualAmt / 12;
+  const barPct = Math.min(pct / 10 * 100, 100);
+
+  const active = document.activeElement;
+  if (active?.id !== 'citPctInput')     document.getElementById('citPctInput').value     = +pct.toFixed(4);
+  if (active?.id !== 'citMonthlyInput') document.getElementById('citMonthlyInput').value  = Math.round(monthly);
+  if (active?.id !== 'citAnnualInput')  document.getElementById('citAnnualInput').value   = Math.round(annualAmt);
+  document.getElementById('citRate').value = Math.min(pct, 10);
+  document.getElementById('citBar').style.width = barPct + '%';
+
+  const slabs = TAX_SLABS[state.fy];
+  const cap = slabs.maxRetirement !== null ? Math.min(grossAnnual / 3, slabs.maxRetirement) : grossAnnual / 3;
+  document.getElementById('citCapNote').classList.toggle('hidden', annualAmt <= cap + 1);
+}
+
+function citFromSlider(val) {
+  const pct = Math.min(Math.max(parseFloat(val) || 0, 0), 10);
+  const gross = _getGrossAnnual();
+  _setCitUI(gross * pct / 100, pct, gross);
+  calculate();
+}
+function citFromPct(val) {
+  const pct = Math.min(Math.max(parseFloat(val) || 0, 0), 10);
+  const gross = _getGrossAnnual();
+  _setCitUI(gross * pct / 100, pct, gross);
+  calculate();
+}
+function citFromMonthly(val) {
+  const monthly = Math.max(parseFloat(val) || 0, 0);
+  const annual = monthly * 12;
+  const gross = _getGrossAnnual();
+  const pct = gross > 0 ? (annual / gross * 100) : 0;
+  _setCitUI(annual, pct, gross);
+  calculate();
+}
+function citFromAnnual(val) {
+  const annual = Math.max(parseFloat(val) || 0, 0);
+  const gross = _getGrossAnnual();
+  const pct = gross > 0 ? (annual / gross * 100) : 0;
+  _setCitUI(annual, pct, gross);
+  calculate();
+}
+
+// Called after tax calc to refresh displayed amounts (won't overwrite focused fields)
+function refreshContributionDisplays(grossAnnual, epfAmt, citAmt) {
+  const epfPct = grossAnnual > 0 ? epfAmt / grossAnnual * 100 : 0;
+  const citPct = grossAnnual > 0 ? citAmt / grossAnnual * 100 : 0;
+  _setEpfUI(epfAmt, epfPct, grossAnnual);
+  _setCitUI(citAmt, citPct, grossAnnual);
+}
+
+// ============================================================
+// CORE CALCULATION
+// ============================================================
+function calculate() {
+  const slabs = TAX_SLABS[state.fy];
+  const inputVal = parseFloat(document.getElementById('salaryInput').value) || 0;
+  const salarySlider = document.getElementById('salarySlider');
+  salarySlider.value = state.annualMode ? inputVal : inputVal * 12;
+
+  const grossAnnual = state.annualMode ? inputVal : inputVal * 12;
+  const grossMonthly = grossAnnual / 12;
+
+  const marital = document.getElementById('maritalStatus').value;
+  const gender = document.getElementById('gender').value;
+  const epfPct = parseFloat(document.getElementById('epfRate').value) || 0;
+  const citPct = parseFloat(document.getElementById('citRate').value) || 0;
+
+  // If the salary input is the active element, re-derive rupee amounts from % (% stays sticky)
+  const active = document.activeElement;
+  const salaryChanging = active?.id === 'salaryInput' || active?.id === 'salarySlider';
+  if (salaryChanging && !state.ssf) {
+    _epfAnnualRaw = grossAnnual * epfPct / 100;
+    _citAnnualRaw = grossAnnual * citPct / 100;
+  }
+  if (gender === 'foreign') {
+    const tax = grossAnnual * 0.25;
+    refreshContributionDisplays(grossAnnual, 0, 0);
+    updateResults({
+      grossAnnual, grossMonthly, taxableIncome: grossAnnual,
+      totalDeductions: 0, tax, monthlyTax: tax/12,
+      takeHomeMonthly: grossMonthly - tax/12,
+      effectiveRate: grossAnnual > 0 ? (tax/grossAnnual)*100 : 0,
+      bracketData: [{ label: 'Foreign Employment (Flat 25%)', taxable: grossAnnual, rate: 25, tax }],
+      epf: 0, cit: 0, medInsurance: 0, lifeInsurance: 0
+    });
+    return;
+  }
+
+  // EPF/PF deduction — use raw internal amount (set by any of the 3 input fields)
+  let epfDeduction = 0;
+  const retirementCap = slabs.maxRetirement !== null
+    ? Math.min(grossAnnual * (1/3), slabs.maxRetirement)
+    : grossAnnual * (1/3);
+
+  if (state.ssf) {
+    epfDeduction = Math.min(grossAnnual * 0.11, retirementCap);
+  } else {
+    // Use raw stored value (could come from %, monthly, or annual input)
+    epfDeduction = Math.min(_epfAnnualRaw, retirementCap);
+  }
+
+  // CIT — use raw stored value, capped within combined retirement limit for 2083
+  let citDeduction = _citAnnualRaw;
+  if (state.fy === 2083) {
+    const combined = epfDeduction + citDeduction;
+    if (combined > retirementCap) citDeduction = Math.max(retirementCap - epfDeduction, 0);
+  }
+
+  // Life Insurance: deductible up to FY-specific cap
+  const insurancePremium = parseFloat(document.getElementById('insurance').value) || 0;
+  const insuranceDeduction = Math.min(insurancePremium, slabs.maxLifeInsurance || 40000);
+
+  // Medical Insurance: only available for FY 2083/84
+  const medInsurancePremium = parseFloat(document.getElementById('medInsurance').value) || 0;
+  const medInsuranceDeduction = state.fy === 2083 ? Math.min(medInsurancePremium, slabs.maxMedInsurance || 0) : 0;
+
+  // Show/hide medical insurance note
+  const medNote = document.getElementById('medInsuranceNote');
+  if (medNote) medNote.style.display = state.fy === 2083 ? '' : 'none';
+
+  const totalDeductions = epfDeduction + citDeduction + insuranceDeduction + medInsuranceDeduction;
+  const taxableIncome = Math.max(grossAnnual - totalDeductions, 0);
+
+  // Calculate tax from slabs
+  const slabBrackets = marital === 'married' ? slabs.married : slabs.single;
+  let remainingIncome = taxableIncome;
+  let totalTax = 0;
+  let bracketData = [];
+  let cumulativeLimit = 0;
+
+  for (let i = 0; i < slabBrackets.length; i++) {
+    const { limit, rate } = slabBrackets[i];
+    const taxable = Math.min(remainingIncome, limit);
+    const tax = taxable * rate;
+    if (taxable > 0) {
+      bracketData.push({
+        label: limit === Infinity ? `Above रु ${fmtNum(cumulativeLimit)}` : `रु ${fmtNum(cumulativeLimit+1)} – ${fmtNum(cumulativeLimit+limit)}`,
+        taxable, rate: rate * 100, tax
+      });
+    }
+    totalTax += tax;
+    remainingIncome -= taxable;
+    cumulativeLimit += limit === Infinity ? 0 : limit;
+    if (remainingIncome <= 0) break;
+  }
+
+  // Gender rebates
+  let rebate = 0;
+  if (gender === 'female') rebate = totalTax * 0.10;
+  if (gender === 'disabled') rebate = totalTax * 0.50;
+  totalTax = Math.max(totalTax - rebate, 0);
+
+  const effectiveRate = grossAnnual > 0 ? (totalTax / grossAnnual) * 100 : 0;
+  const monthlyTax = totalTax / 12;
+  const totalMonthlyDeductions = totalDeductions / 12;
+  const takeHomeMonthly = grossMonthly - monthlyTax - totalMonthlyDeductions;
+
+  refreshContributionDisplays(grossAnnual, epfDeduction, citDeduction);
+  updateResults({
+    grossAnnual, grossMonthly,
+    taxableIncome, totalDeductions,
+    tax: totalTax,
+    monthlyTax, takeHomeMonthly, effectiveRate,
+    bracketData,
+    epf: epfDeduction, cit: citDeduction,
+    medInsurance: medInsuranceDeduction, lifeInsurance: insuranceDeduction
+  });
+}
+
+function fmtNum(n) {
+  return n.toLocaleString('en-IN');
+}
+
+function updateResults(r) {
+  // Main numbers
+  animateNum('totalTax', fmt(r.tax));
+  animateNum('effectiveRate', fmtPct(r.effectiveRate));
+  animateNum('taxableIncome', fmt(r.taxableIncome));
+  animateNum('totalDeductions', fmt(r.totalDeductions));
+  animateNum('monthlyTax', fmt(r.monthlyTax));
+  animateNum('takeHome', fmt(r.takeHomeMonthly));
+
+  // Bracket breakdown
+  const container = document.getElementById('bracketBreakdown');
+  container.innerHTML = '';
+  const maxTax = Math.max(...r.bracketData.map(b => b.tax), 1);
+  r.bracketData.forEach((b, i) => {
+    const pct = maxTax > 0 ? (b.tax / maxTax) * 100 : 0;
+    const colors = ['bg-crimson-600','bg-crimson-500','bg-orange-500','bg-amber-500','bg-red-700'];
+    const div = document.createElement('div');
+    div.innerHTML = `
+      <div class="flex items-center justify-between text-xs mb-1">
+        <span class="text-white/60">${b.label}</span>
+        <div class="flex items-center gap-3">
+          <span class="text-white/40">${b.rate.toFixed(0)}%</span>
+          <span class="font-mono text-white font-medium">${fmt(b.tax)}</span>
+        </div>
+      </div>
+      <div class="h-1.5 rounded-full bg-white/5 overflow-hidden">
+        <div class="${colors[i] || 'bg-crimson-600'} h-full rounded-full bracket-bar" style="width:0%" data-target="${pct}"></div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+  // Animate bars after render
+  setTimeout(() => {
+    document.querySelectorAll('.bracket-bar').forEach(bar => {
+      bar.style.width = bar.dataset.target + '%';
+    });
+  }, 50);
+
+  // ── Donut chart ──────────────────────────────────────────────
+  const circumference = 301.593; // 2 * π * 48
+  const gross = r.grossAnnual || 1;
+  const taxFrac = Math.min(r.tax           / gross, 1);
+  const dedFrac = Math.min(r.totalDeductions / gross, 1);
+  const thFrac  = Math.max(1 - taxFrac - dedFrac, 0);
+
+  // Each arc: dasharray = its own length, dashoffset shifts it so it starts after previous
+  // Arc length = frac * circumference
+  // Offset to "push" the visible part to the right position:
+  //   strokeDashoffset = circumference - (startAngle fraction * circumference) ... simpler:
+  //   We rotate the circle element instead.
+  const taxLen = taxFrac * circumference;
+  const dedLen = dedFrac * circumference;
+  const thLen  = thFrac  * circumference;
+
+  function setArc(id, len, startFrac) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    // gap = full circumference - arc length  → hides rest of circle
+    el.setAttribute('stroke-dasharray',  `${len} ${circumference - len}`);
+    el.setAttribute('stroke-dashoffset', 0);
+    // rotate so arc starts at correct angle (-90° is top, then add startFrac)
+    const deg = -90 + startFrac * 360;
+    el.setAttribute('transform', `rotate(${deg} 60 60)`);
+  }
+
+  setArc('donutTax', taxLen, 0);
+  setArc('donutDed', dedLen, taxFrac);
+  setArc('donutTH',  thLen,  taxFrac + dedFrac);
+
+  // Centre label: effective tax %
+  const pctLabel = gross > 1 ? (taxFrac * 100).toFixed(1) + '%' : '0%';
+  document.getElementById('donutPct').textContent = pctLabel;
+
+  // Legend values
+  document.getElementById('legTax').textContent = fmt(r.tax);
+  document.getElementById('legDed').textContent = fmt(r.totalDeductions);
+  document.getElementById('legTH').textContent  = fmt(r.takeHomeMonthly * 12);
+  // ─────────────────────────────────────────────────────────────
+
+  // Monthly table
+  const tbody = document.getElementById('monthlyTable');
+  const rows = [
+    { label: 'Gross Salary',        monthly: r.grossMonthly,          annual: r.grossAnnual,            color: '' },
+    { label: 'EPF / PF',            monthly: r.epf/12,                annual: r.epf,                    color: 'text-blue-300' },
+    { label: 'CIT',                 monthly: r.cit/12,                annual: r.cit,                    color: 'text-blue-300' },
+    { label: 'Life Insurance (ded.)',monthly: r.lifeInsurance/12,      annual: r.lifeInsurance,          color: 'text-blue-300' },
+    ...(state.fy === 2083 ? [{ label: 'Health Insurance (ded.)', monthly: r.medInsurance/12, annual: r.medInsurance, color: 'text-blue-300' }] : []),
+    { label: 'Income Tax',          monthly: r.monthlyTax,            annual: r.tax,                    color: 'text-crimson-400' },
+    { label: 'Take‑Home',           monthly: r.takeHomeMonthly,       annual: r.takeHomeMonthly*12,     color: 'text-emerald-400', bold: true },
+  ];
+  tbody.innerHTML = rows.map(row => `
+    <tr>
+      <td class="py-2.5 text-white/70 ${row.bold ? 'font-semibold text-white' : ''}">${row.label}</td>
+      <td class="py-2.5 text-right font-mono ${row.color || 'text-white/80'} ${row.bold ? 'font-semibold' : ''}">${fmt(row.monthly)}</td>
+      <td class="py-2.5 text-right font-mono ${row.color || 'text-white/60'} text-xs">${fmt(row.annual)}</td>
+    </tr>
+  `).join('');
+
+  // Banner
+  document.getElementById('fyBannerText').textContent = TAX_SLABS[state.fy].banner;
+}
+
+function animateNum(id, val) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.style.opacity = '0.5';
+    el.style.transform = 'translateY(-4px)';
+    setTimeout(() => {
+      el.textContent = val;
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    }, 120);
+  }
+}
+
+// ============================================================
+// SLAB TABLE RENDER
+// ============================================================
+function renderSlabTable() {
+  const slabs = TAX_SLABS[state.fy];
+  const fyLabels = { 2083: 'FY 2083/84 (New)', 2082: 'FY 2082/83', 2081: 'FY 2081/82' };
+  document.getElementById('slabFyLabel').textContent = fyLabels[state.fy] || '';
+  const tbody = document.getElementById('slabTableBody');
+  const colors = ['text-green-400','text-yellow-400','text-orange-400','text-red-400','text-crimson-500'];
+  tbody.innerHTML = slabs.slabDisplay.map((row, i) => `
+    <tr class="hover:bg-white/3 transition-colors">
+      <td class="py-2.5 text-white/70">Slab ${i+1}</td>
+      <td class="py-2.5 text-right font-mono text-xs text-white/60">रु ${row.single}</td>
+      <td class="py-2.5 text-right font-mono text-xs text-white/60">रु ${row.married}</td>
+      <td class="py-2.5 text-right font-mono font-semibold ${colors[i]}">${row.rate}</td>
+    </tr>
+  `).join('');
+
+  // Show/hide medical insurance row based on FY
+  const medWrap = document.getElementById('medInsuranceWrap');
+  if (medWrap) medWrap.style.display = state.fy === 2083 ? '' : 'none';
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active');
+      b.classList.add('text-white/50');
+    });
+    this.classList.add('active');
+    this.classList.remove('text-white/50');
+    state.fy = parseInt(this.dataset.fy);
+    renderSlabTable();
+    calculate();
+  });
+});
+
+// ============================================================
+// INIT
+// ============================================================
+const _initGross = 1200000;
+_epfAnnualRaw = _initGross * 0.10;
+_citAnnualRaw = 0;
+document.getElementById('epfBar').style.width = '50%';
+document.getElementById('citBar').style.width = '0%';
+document.getElementById('epfPctInput').value  = 10;
+document.getElementById('epfMonthlyInput').value = Math.round(_epfAnnualRaw / 12);
+document.getElementById('epfAnnualInput').value  = Math.round(_epfAnnualRaw);
+document.getElementById('citPctInput').value  = 0;
+document.getElementById('citMonthlyInput').value = 0;
+document.getElementById('citAnnualInput').value  = 0;
+renderSlabTable();
+calculate();
+</script>
+</body>
+</html>
